@@ -8,7 +8,7 @@ from pathlib import Path
 # Make the project's modules importable
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from scenarios import AGENT_TYPES, scenarios_for  # noqa: E402
+from scenarios import AGENT_TYPES, scenarios_for
 
 
 def _catalog() -> dict:
@@ -24,7 +24,7 @@ def _catalog() -> dict:
     }
 
 
-class handler(BaseHTTPRequestHandler):  # noqa: N801 (name required by Vercel)
+class handler(BaseHTTPRequestHandler):  # Vercel requires this exact name
     def do_GET(self):
         body = json.dumps(_catalog()).encode()
         self.send_response(200)
