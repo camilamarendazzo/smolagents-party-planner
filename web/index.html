@@ -3,40 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Streaming prototype</title>
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem; }
-    pre { background: #111; color: #ddd; padding: 1rem; min-height: 20rem; white-space: pre-wrap; }
-  </style>
+  <title>Party Planner Agents: a smolagents demo</title>
+  <meta name="description" content="Watch smolagents agents plan a party, one Thought, Action and Observation at a time.">
+  <link rel="stylesheet" href="/web/style.css">
+  <script type="module" src="/web/app.js"></script>
 </head>
 <body>
-  <h1>Streaming prototype</h1>
-  <button data-url="/api/scenarios">List scenarios (JSON)</button>
-  <button data-url="/api/run?agent=tool&scenario=2-1">ToolCallingAgent: max guests</button>
-  <button data-url="/api/run?agent=code&scenario=1-1">CodeAgent: party end time</button>
-  <button data-url="/api/run?agent=multi&scenario=1">Multi-agent: guests and playlist</button>
-  <pre id="output" aria-live="polite"></pre>
-  <script>
-    const output = document.getElementById("output");
+  <a class="skip" href="#console">Skip to the console</a>
 
-    // Read the response chunk by chunk and show each one as soon as it arrives
-    async function stream(url) {
-      output.textContent = "";
-      const start = performance.now();
-      const response = await fetch(url);
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        const seconds = ((performance.now() - start) / 1000).toFixed(1);
-        output.textContent += `[+${seconds}s] ${decoder.decode(value)}`;
-      }
-    }
+  <div class="layout">
+    <aside class="about" aria-labelledby="page-title">
+      <h1 id="page-title">Party Planner Agents</h1>
+      <p class="lede">
+        A small showcase of <strong>smolagents</strong>, Hugging Face's agent framework.
+      </p>
+      <p>
+        Pick an agent type in the console and select the task you want it to perform, then watch it plan a party step by step.
 
-    document.querySelectorAll("button").forEach((button) =>
-      button.addEventListener("click", () => stream(button.dataset.url))
-    );
-  </script>
+      </p>
+      <a class="source" href="https://github.com/camilamarendazzo/smolagents-party-planner">Source code on GitHub</a>
+    </aside>
+
+    <main class="window" aria-labelledby="window-title">
+      <div class="titlebar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 id="window-title">party-planner</h2>
+      </div>
+      <div id="console" class="console" tabindex="0" aria-label="Console"></div>
+      <p id="status" class="visually-hidden" role="status"></p>
+    </main>
+  </div>
 </body>
 </html>
