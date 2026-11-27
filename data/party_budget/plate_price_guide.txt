@@ -1,0 +1,1 @@
+Maximum plate price (how much each plate can cost, cost per person): divide the budget by the guest count. Example: 500 for 20 guests allows plates of up to 25 each.

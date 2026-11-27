@@ -1,0 +1,1 @@
+Maximum number of guests (how many people you can invite, headcount): divide the budget by the plate price and round down, since a partial guest would go over. Example: 600 with plates at 35 lets you invite 17 guests.
