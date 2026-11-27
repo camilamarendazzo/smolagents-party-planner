@@ -8,6 +8,8 @@ simple party-planning domain. The domain is only an excuse to show the concepts.
 
 **[smolagents-party-planner.vercel.app](https://smolagents-party-planner.vercel.app/)**
 
+![Web console asking to select an agent type: CodeAgent, ToolCallingAgent or Multi-Agent System](docs/screenshot.jpg)
+
 A web console with the same menu as the console app: pick an agent and a scenario, then
 watch each Thought, Action and Observation stream in live. It runs on a free model tier
 shared by all visitors, so it may ask you to try again later.
