@@ -74,3 +74,22 @@ MULTI_AGENT_SCENARIOS = [
         "Suggest songs for an elegant dinner party.",
     ),
 ]
+
+# Agent types offered by the web demo: {key: label}
+AGENT_TYPES = {
+    "code": "CodeAgent",
+    "tool": "ToolCallingAgent",
+    "multi": "Multi-Agent System",
+}
+
+
+def scenarios_for(agent: str) -> dict[str, tuple[str, Scenario]]:
+    """Scenarios an agent type can run, keyed by a stable id: {id: (group, scenario)}."""
+    if agent == "multi":
+        return {str(i): ("Multi-agent", s) for i, s in enumerate(MULTI_AGENT_SCENARIOS)}
+    return {
+        f"{g}-{i}": (group, scenario)
+        for g, (group, items) in enumerate(SCENARIOS.items())
+        for i, scenario in enumerate(items)
+        if agent == "code" or not scenario.code_only
+    }
