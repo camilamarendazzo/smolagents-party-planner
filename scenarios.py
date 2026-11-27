@@ -75,11 +75,11 @@ MULTI_AGENT_SCENARIOS = [
     ),
 ]
 
-# Agent types offered by the web demo: {key: label}
+# Agent types offered by the web demo, labelled as in the console menu: {key: label}
 AGENT_TYPES = {
-    "code": "CodeAgent",
-    "tool": "ToolCallingAgent",
-    "multi": "Multi-Agent System",
+    "code": "CodeAgent (writes Python code)",
+    "tool": "ToolCallingAgent (JSON tool calls)",
+    "multi": "Multi-Agent System (manager + music and budget agents)",
 }
 
 
