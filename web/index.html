@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streaming prototype</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    pre { background: #111; color: #ddd; padding: 1rem; min-height: 20rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Streaming prototype</h1>
+  <button data-url="/api/stream_test">1. Stream test (10 ticks, no model)</button>
+  <button data-url="/api/run">2. Run multi-agent scenario</button>
+  <pre id="output" aria-live="polite"></pre>
+  <script>
+    const output = document.getElementById("output");
+
+    // Read the response chunk by chunk and show each one as soon as it arrives
+    async function stream(url) {
+      output.textContent = "";
+      const start = performance.now();
+      const response = await fetch(url);
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        const seconds = ((performance.now() - start) / 1000).toFixed(1);
+        output.textContent += `[+${seconds}s] ${decoder.decode(value)}`;
+      }
+    }
+
+    document.querySelectorAll("button").forEach((button) =>
+      button.addEventListener("click", () => stream(button.dataset.url))
+    );
+  </script>
+</body>
+</html>
